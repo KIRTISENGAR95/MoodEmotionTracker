@@ -1,7 +1,7 @@
 const Mood = require('../models/Mood');
 const mongoose = require('mongoose');
 
-// Helper to check DB connection
+
 const checkDBConnection = (res) => {
     if (mongoose.connection.readyState !== 1) {
         res.status(503).json({ message: 'Database connection is not established. Please check if MongoDB is running.' });
@@ -10,9 +10,7 @@ const checkDBConnection = (res) => {
     return true;
 };
 
-// @desc    Get all mood entries or filter by date
-// @route   GET /api/moods
-// @access  Public
+
 const getMoods = async (req, res) => {
     if (!checkDBConnection(res)) return;
     try {
@@ -20,7 +18,7 @@ const getMoods = async (req, res) => {
         let query = {};
 
         if (date) {
-            // Create a range for the specific date (start of day to end of day)
+            
             const startDate = new Date(date);
             startDate.setHours(0, 0, 0, 0);
             
@@ -40,9 +38,7 @@ const getMoods = async (req, res) => {
     }
 };
 
-// @desc    Create a new mood entry
-// @route   POST /api/moods
-// @access  Public
+
 const createMood = async (req, res) => {
     if (!checkDBConnection(res)) return;
     try {
@@ -65,9 +61,7 @@ const createMood = async (req, res) => {
     }
 };
 
-// @desc    Delete a mood entry
-// @route   DELETE /api/moods/:id
-// @access  Public
+
 const deleteMood = async (req, res) => {
     if (!checkDBConnection(res)) return;
     try {

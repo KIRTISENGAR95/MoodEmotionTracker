@@ -40,7 +40,7 @@ const MOOD_COLORS = {
 };
 
 const MoodChart = ({ moods }) => {
-    // Sort moods by date for the chart
+    
     const sortedMoods = [...moods].sort((a, b) => new Date(a.date) - new Date(b.date));
 
     const data = {

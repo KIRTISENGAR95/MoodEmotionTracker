@@ -94,19 +94,19 @@ const FaceEmotionDetector = ({ onClose, onSelectMood, onUseDetected }) => {
 
         const resized = faceapi.resizeResults(detection, dims);
         
-        // Draw bounding box
+        
         const box = resized.detection.box;
         ctx.strokeStyle = '#22c55e';
         ctx.lineWidth = 3;
         ctx.strokeRect(box.x, box.y, box.width, box.height);
 
-        // Get top emotion
+       
         const expressions = detection.expressions;
         const sorted = Object.entries(expressions).sort((a, b) => b[1] - a[1]);
         const [topEmotion, score] = sorted[0];
         const mappedMood = emotionToMood[topEmotion] || 'Neutral';
 
-        // Draw emotion text on canvas
+        
         ctx.fillStyle = '#22c55e';
         ctx.font = 'bold 20px sans-serif';
         ctx.fillText(`${topEmotion} (${(score * 100).toFixed(0)}%)`, box.x, box.y > 30 ? box.y - 10 : box.y + 30);
